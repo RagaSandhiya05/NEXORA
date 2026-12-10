@@ -1,0 +1,10 @@
+chromadb
+fastembed
+PyMuPDF
+streamlit
+openai
+python-dotenv
+pydantic
+pandas
+plotly
+pytest

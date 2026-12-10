@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+chroma_db/
+data/pdfs/*
+!data/pdfs/.gitkeep
+logs/
+.pytest_cache/
