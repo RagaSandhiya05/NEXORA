@@ -8,3 +8,4 @@ pydantic
 pandas
 plotly
 pytest
+reportlab
