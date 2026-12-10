@@ -1,5 +1,5 @@
 from pathlib import Path
-import fitz
+import pymupdf
 
 
 def load_pdf_pages(pdf_path: str | Path) -> list[dict]:
@@ -18,7 +18,7 @@ def load_pdf_pages(pdf_path: str | Path) -> list[dict]:
 
     pages = []
 
-    with fitz.open(pdf_path) as document:
+    with pymupdf.open(pdf_path) as document:
         for page_number, page in enumerate(document, start=1):
             text = page.get_text("text")
 
