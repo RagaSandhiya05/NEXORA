@@ -142,6 +142,21 @@ class ChromaVectorStore:
         return matches
 
     def count(self) -> int:
-        """Return the number of indexed chunks."""
+        """Return the total number of indexed chunks."""
 
         return self.collection.count()
+
+    def count_by_source(self, source: str) -> int:
+        """Return the number of indexed chunks belonging to a PDF."""
+
+        if not source or not source.strip():
+            raise ValueError(
+                "Source filename cannot be empty."
+            )
+
+        result = self.collection.get(
+            where={"source": source},
+            include=["metadatas"],
+        )
+
+        return len(result.get("ids", []))
