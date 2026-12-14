@@ -40,9 +40,7 @@ from data import (
 from src.ingestion.document_indexer import index_pdf_file
 
 
-# =========================================================
 # APPLICATION CONFIGURATION
-# =========================================================
 
 ROOT_DIR = Path(__file__).resolve().parent
 
@@ -70,9 +68,7 @@ ACTIVITY_RANGES = {
 }
 
 
-# =========================================================
 # STREAMLIT INITIALIZATION
-# =========================================================
 
 st.set_page_config(
     page_title="NEXORA | Document Intelligence",
@@ -84,9 +80,7 @@ st.set_page_config(
 inject_global_css()
 
 
-# =========================================================
 # SESSION STATE
-# =========================================================
 
 def initialize_session_state() -> None:
     """Initialize persistent interactive application state."""
@@ -103,9 +97,7 @@ def initialize_session_state() -> None:
             st.session_state[key] = value
 
 
-# =========================================================
 # LOCAL SERVICE INITIALIZATION
-# =========================================================
 
 @st.cache_resource(show_spinner=False)
 def get_embedding_engine() -> Any:
@@ -159,9 +151,7 @@ def get_rag_pipeline() -> Any:
     )
 
 
-# =========================================================
 # DOCUMENT UTILITIES
-# =========================================================
 
 def get_document_paths() -> list[Path]:
     """Return available PDF files in the workspace."""
@@ -278,9 +268,7 @@ def save_uploaded_pdfs(
     return saved_files, skipped_files
 
 
-# =========================================================
 # ACTIVITY DATA
-# =========================================================
 
 def get_activity_frame(days: int) -> pd.DataFrame:
     """Return cached query activity for the selected time range."""
@@ -291,9 +279,7 @@ def get_activity_frame(days: int) -> pd.DataFrame:
     )
 
 
-# =========================================================
 # SIDEBAR
-# =========================================================
 
 def render_sidebar() -> str:
     """Render the application sidebar and return the active page."""
@@ -366,9 +352,7 @@ def render_sidebar() -> str:
     return active_page
 
 
-# =========================================================
 # DASHBOARD
-# =========================================================
 
 def render_activity_chart() -> None:
     """Display the current session's question activity trend."""
@@ -605,9 +589,7 @@ def render_overview() -> None:
                 st.rerun()
 
 
-# =========================================================
 # KNOWLEDGE BASE
-# =========================================================
 
 def render_knowledge_base() -> None:
     """Render PDF uploads, automatic indexing, and document inventory."""
@@ -836,9 +818,7 @@ def render_knowledge_base() -> None:
                     )
 
 
-# =========================================================
 # AI ASSISTANT
-# =========================================================
 
 def render_ai_assistant() -> None:
     """Render the interactive document question-and-answer interface."""
@@ -1025,9 +1005,7 @@ def render_ai_assistant() -> None:
     st.rerun()
 
 
-# =========================================================
 # SETTINGS AND SERVICE STATUS
-# =========================================================
 
 def render_settings() -> None:
     """Display local AI configuration and service health."""
@@ -1138,9 +1116,7 @@ def render_settings() -> None:
                     )
 
 
-# =========================================================
 # APPLICATION ROUTER
-# =========================================================
 
 def main() -> None:
     """Initialize the application and route to the selected page."""
