@@ -1,9 +1,29 @@
+# Python environment
 .venv/
+venv/
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Environment variables
 .env
+.env.*
+
+# Vector database
 chroma_db/
+
+# Uploaded documents
 data/pdfs/*
 !data/pdfs/.gitkeep
+
+# Logs and test artifacts
 logs/
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS files
+.DS_Store
+Thumbs.db
