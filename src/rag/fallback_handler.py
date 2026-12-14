@@ -1,8 +1,6 @@
 import math
 
 class FallbackHandler:
-    """Evaluates retrieval relevance and answerability."""
-
     FALLBACK_MESSAGE = (
         "I could not find sufficiently relevant information in the "
         "indexed documents to answer this question reliably. "
@@ -27,8 +25,6 @@ class FallbackHandler:
         self.max_distance = max_distance
 
     def evaluate(self, documents: list[dict]) -> dict:
-        """Perform an initial retrieval-distance check."""
-
         if not isinstance(documents, list) or not documents:
             return {
                 "can_answer": False,
@@ -67,7 +63,9 @@ class FallbackHandler:
         if best_distance > self.max_distance:
             return {
                 "can_answer": False,
-                "reason": "Retrieved passages did not meet the relevance threshold.",
+                "reason": (
+                    "Retrieved passages did not meet the relevance threshold."
+                ),
                 "best_distance": best_distance
             }
 
@@ -83,12 +81,8 @@ class FallbackHandler:
         documents: list[dict],
         llm_client
     ) -> dict:
-        """
-        Ask the local LLM whether retrieved passages
-        explicitly support answering the question.
-        """
 
-        if not question or not question.strip():
+        if not isinstance(question, str) or not question.strip():
             raise ValueError("Question cannot be empty.")
 
         if not documents:
@@ -174,7 +168,7 @@ Return exactly SUPPORTED or NOT_SUPPORTED.
                 prompt=user_prompt,
                 system_prompt=system_prompt,
                 temperature=0.0,
-                max_tokens=16
+                max_tokens=256
             )
 
         except Exception as error:
@@ -187,13 +181,14 @@ Return exactly SUPPORTED or NOT_SUPPORTED.
         if not isinstance(response, str):
             response = ""
 
-        # Accept only an exact label on the first response line.
         verdict = (
             response.strip()
             .splitlines()[0]
             .strip()
             .upper()
-            .strip(" .`*:") if response.strip() else ""
+            .strip(" .`*:")
+            if response.strip()
+            else ""
         )
 
         if verdict == "SUPPORTED":
@@ -206,18 +201,19 @@ Return exactly SUPPORTED or NOT_SUPPORTED.
         if verdict == "NOT_SUPPORTED":
             return {
                 "can_answer": False,
-                "reason": "Retrieved documents do not contain sufficient evidence.",
+                "reason": (
+                    "Retrieved documents do not contain sufficient evidence."
+                ),
                 "verdict": "NOT_SUPPORTED"
             }
 
-        # Fail safely if the model does not follow the required format.
         return {
             "can_answer": False,
-            "reason": "The answerability evaluator returned an invalid verdict.",
+            "reason": (
+                "The answerability evaluator returned an invalid verdict."
+            ),
             "verdict": "INVALID"
         }
 
     def create_response(self, reason: str | None = None) -> str:
-        """Return a safe response when evidence is insufficient."""
-
         return self.FALLBACK_MESSAGE
