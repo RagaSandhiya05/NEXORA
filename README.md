@@ -29,6 +29,7 @@ A local-first Retrieval-Augmented Generation (RAG) platform that combines semant
 - [Key Features](#key-features)
 - [System Architecture](#system-architecture)
 - [How It Works](#how-it-works)
+- [Application Screenshots](#application-screenshots)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Installation and Setup](#installation-and-setup)
@@ -145,7 +146,7 @@ NEXORA follows a modular Retrieval-Augmented Generation architecture that separa
 
 ### Architecture Diagram
 
-<img width="1024" height="1536" alt="Three-Stage Document Q A Pipeline" src="https://github.com/user-attachments/assets/f9764651-f08c-41c7-a724-ee901c8ad368" />
+<img width="1024" height="1536" alt="NEXORA Pipeline Flowchart" src="https://github.com/user-attachments/assets/6dc5cbdd-f291-481d-85cd-174fd4a447ae" />
 
 ### Design Approach
 
@@ -201,6 +202,69 @@ NEXORA follows two primary workflows.
 9. The Streamlit interface displays the answer and its supporting sources.
 
 This approach helps reduce unsupported responses by grounding generation in retrieved documents.
+
+---
+
+## Application Screenshots
+
+## Overview
+
+### Workspace Overview & Local RAG Telemetry
+Displays the active intelligence workspace header, indexed PDF count, ChromaDB chunk count, session question counter, and local AI runtime status (LM Studio).
+
+<img width="1465" height="547" alt="Screenshot 2026-12-15 200357" src="https://github.com/user-attachments/assets/aa70aeb5-ed56-4437-b1c5-c02b9de2eca9" />
+
+### Query Analytics & Quick Actions
+Shows historical query activity across 7D, 30D, and 90D windows alongside quick shortcuts to launch the NEXORA AI assistant or manage indexed documents.
+
+<img width="1447" height="741" alt="Screenshot 2026-12-15 200521" src="https://github.com/user-attachments/assets/108c27b3-4b4a-4f96-a81c-c34f2bc9f8c4" />
+
+---
+
+## Knowledge Base
+
+### Knowledge Base & PDF Upload Interface
+Provides the upload dropzone (up to 200 MB per PDF) and indexing trigger to add local files into NEXORA for AI-powered retrieval.
+
+<img width="1453" height="652" alt="Screenshot 2026-12-15 201236" src="https://github.com/user-attachments/assets/850ad0f1-b826-4869-ae98-a6c742deff37" />
+
+### Document Indexing & Chunking Confirmation
+Displays save and indexing status feedback after uploading a PDF, including pages processed and total chunks created and indexed.
+
+<img width="1372" height="466" alt="Screenshot 2026-12-15 201350" src="https://github.com/user-attachments/assets/71cee1d9-2db0-4ab8-b959-3e6f92f2231c" />
+
+### Available Documents — Core Files & Company Overview
+Shows the workspace document counter alongside core files, resumes, methodology notes, and the company overview PDF with their chunk counts and `Indexed` status.
+
+<img width="1461" height="907" alt="Screenshot 2026-12-15 202426" src="https://github.com/user-attachments/assets/7f8bf863-21b2-4c96-8653-d6cc5a1907a5" />
+
+### Indexed Documentation, HR & Security Policies
+Lists indexed product documentation, employee handbook, leave policy, onboarding SOP, IT security policy, and data management policy files.
+
+<img width="1442" height="888" alt="Screenshot 2026-12-15 202447" src="https://github.com/user-attachments/assets/f823a3f6-efb4-42ef-8ad6-afd4c65eb3d9" />
+
+### Indexed SOPs, Engineering & Operations Guides
+Displays indexed operational playbooks and guides covering incident response, software development, API integration, customer support, and project management.
+
+<img width="1437" height="732" alt="Screenshot 2026-12-15 202507" src="https://github.com/user-attachments/assets/92179cea-2b53-4570-b0bf-48564655b712" />
+
+---
+
+## AI Assistant
+
+### Grounded Document Q&A & Prompt Starters
+Shows the local RAG chat workspace powered by Qwen 3 (`Local AI · Qwen 3`), a new conversation trigger, suggested starter prompts (leave policy, onboarding process, IT security policy), and the document query input bar.
+
+<img width="1767" height="813" alt="Screenshot 2026-12-15 203334" src="https://github.com/user-attachments/assets/0df82dcc-91e1-4834-aad3-c0130e609c2d" />
+
+---
+
+## Settings
+
+### Local Runtime Configuration & Service Health
+Displays the active local language model (`qwen3-1.7b`), local LM Studio server endpoint (`http://127.0.0.1:1234/v1`), and connectivity check for the local Qwen model and persistent ChromaDB database.
+
+<img width="1450" height="827" alt="Screenshot 2026-12-15 202956" src="https://github.com/user-attachments/assets/6e6d41b7-10b3-4292-a9e1-cab910ef8d56" />
 
 ---
 
