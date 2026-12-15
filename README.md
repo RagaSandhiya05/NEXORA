@@ -145,104 +145,7 @@ NEXORA follows a modular Retrieval-Augmented Generation architecture that separa
 
 ### Architecture Diagram
 
-```mermaid
-%%{init: {
-  "theme": "base",
-  "themeVariables": {
-    "background": "#ffffff",
-    "primaryColor": "#eff6ff",
-    "primaryTextColor": "#172554",
-    "primaryBorderColor": "#93c5fd",
-    "lineColor": "#64748b",
-    "secondaryColor": "#f5f3ff",
-    "secondaryTextColor": "#312e81",
-    "secondaryBorderColor": "#c4b5fd",
-    "tertiaryColor": "#ecfdf5",
-    "tertiaryTextColor": "#064e3b",
-    "tertiaryBorderColor": "#86efac",
-    "fontFamily": "Arial",
-    "fontSize": "14px"
-  },
-  "flowchart": {
-    "curve": "basis",
-    "nodeSpacing": 35,
-    "rankSpacing": 50,
-    "padding": 16,
-    "htmlLabels": true
-  }
-}}%%
-
-flowchart TB
-
-    USER(["👤 User"])
-
-    subgraph INGEST["① DOCUMENT INGESTION PIPELINE"]
-        direction LR
-        PDF["PDF Documents"]
-        EXTRACT["Text Extraction<br/>PyMuPDF"]
-        CLEAN["Text Cleaning<br/>& Normalization"]
-        CHUNK["Text Chunking<br/>180 words · 30 overlap"]
-        EMBED["Embedding Generation<br/>FastEmbed · BGE"]
-        DB[("ChromaDB<br/>Vector Store")]
-
-        PDF --> EXTRACT
-        EXTRACT --> CLEAN
-        CLEAN --> CHUNK
-        CHUNK --> EMBED
-        EMBED --> DB
-    end
-
-    subgraph RETRIEVE["② RETRIEVAL PIPELINE"]
-        direction LR
-        QUESTION["User Question"]
-        QUERY["Query Embedding"]
-        SEARCH["Semantic Similarity<br/>Search"]
-        CONTEXT["Relevant Context<br/>Top-K Chunks"]
-
-        QUESTION --> QUERY
-        QUERY --> SEARCH
-        DB --> SEARCH
-        SEARCH --> CONTEXT
-    end
-
-    subgraph GENERATE["③ ANSWER GENERATION PIPELINE"]
-        direction LR
-        PROMPT["Context + Prompt<br/>Construction"]
-        LLM["Large Language Model<br/>Qwen3 · LM Studio locally"]
-        CHECK["Answerability<br/>Evaluation"]
-        ANSWER["Grounded Answer<br/>Generation"]
-        CITE["Citation Validation<br/>Source + Page"]
-
-        PROMPT --> LLM
-        LLM --> CHECK
-        CHECK --> ANSWER
-        ANSWER --> CITE
-    end
-
-    UI["Streamlit Interface<br/>Interactive Dashboard"]
-
-    USER --> PDF
-    USER --> QUESTION
-    CONTEXT --> PROMPT
-    CITE --> UI
-
-    classDef input fill:#eff6ff,stroke:#60a5fa,color:#1e3a8a,stroke-width:1.5px
-    classDef process fill:#f5f3ff,stroke:#a78bfa,color:#4c1d95,stroke-width:1.5px
-    classDef storage fill:#ecfdf5,stroke:#34d399,color:#065f46,stroke-width:2px
-    classDef output fill:#fff7ed,stroke:#fb923c,color:#9a3412,stroke-width:1.5px
-    classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e,stroke-width:2px
-
-    class USER,PDF,QUESTION input
-    class EXTRACT,CLEAN,CHUNK,EMBED,QUERY,SEARCH,CONTEXT,PROMPT,LLM,CHECK,ANSWER process
-    class DB storage
-    class CITE output
-    class UI interface
-
-    style INGEST fill:#f8fbff,stroke:#bfdbfe,stroke-width:1.5px
-    style RETRIEVE fill:#faf8ff,stroke:#c4b5fd,stroke-width:1.5px
-    style GENERATE fill:#f8fffb,stroke:#a7f3d0,stroke-width:1.5px
-```
-
+<img width="1024" height="1536" alt="Three-Stage Document Q A Pipeline" src="https://github.com/user-attachments/assets/f9764651-f08c-41c7-a724-ee901c8ad368" />
 
 ### Design Approach
 
@@ -402,6 +305,7 @@ NEXORA/
 │
 ├── .env.example
 ├── .gitignore
+├── README.md
 ├── app.py
 ├── components.py
 ├── data.py
