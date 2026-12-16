@@ -148,7 +148,9 @@ NEXORA follows a modular Retrieval-Augmented Generation architecture that separa
 
 ### Architecture Diagram
 
+<p align = center>
 <img width="1383" height="5523" alt="NEXORA_Pipeline (1)" src="https://github.com/user-attachments/assets/c89258d4-d681-4ee9-9bed-22a613e83f47" />
+</p>
 
 
 ### Design Approach
@@ -292,7 +294,7 @@ Displays the active local language model (`qwen3-1.7b`), local LM Studio server 
 
 ---
 
-#### Local LLM Configuration
+## Local LLM Configuration
 
 NEXORA integrates a locally hosted Large Language Model through LM Studio, using an OpenAI-compatible API endpoint for response generation.
 
@@ -600,7 +602,7 @@ This script compares retrieval results across different Top-K configurations.
 
 ---
 
-### Automated Test Results
+## Automated Test Results
 
 NEXORA includes automated unit, integration, and RAG evaluation tests to validate its core functionality and document-grounded response behavior.
 
