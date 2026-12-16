@@ -31,10 +31,12 @@ A local-first Retrieval-Augmented Generation (RAG) platform that combines semant
 - [How It Works](#how-it-works)
 - [Application Screenshots](#application-screenshots)
 - [Technology Stack](#technology-stack)
+- [Local LLM Configuration](#local-llm-configuration)
 - [Project Structure](#project-structure)
 - [Installation and Setup](#installation-and-setup)
 - [Usage](#usage)
 - [Evaluation and Testing](#evaluation-and-testing)
+- [Automated Test Results](#automated-test-results)
 - [Security and Data Handling](#security-and-data-handling)
 - [Known Limitations](#known-limitations)
 - [Future Improvements](#future-improvements)
@@ -146,7 +148,8 @@ NEXORA follows a modular Retrieval-Augmented Generation architecture that separa
 
 ### Architecture Diagram
 
-<img width="1024" height="1536" alt="NEXORA Pipeline Flowchart" src="https://github.com/user-attachments/assets/6dc5cbdd-f291-481d-85cd-174fd4a447ae" />
+<img width="1383" height="5523" alt="NEXORA_Pipeline (1)" src="https://github.com/user-attachments/assets/c89258d4-d681-4ee9-9bed-22a613e83f47" />
+
 
 ### Design Approach
 
@@ -286,6 +289,22 @@ Displays the active local language model (`qwen3-1.7b`), local LM Studio server 
 | Plotly | Interactive analytics |
 | python-dotenv | Environment configuration |
 | Pytest / unittest | Testing |
+
+---
+
+#### Local LLM Configuration
+
+NEXORA integrates a locally hosted Large Language Model through LM Studio, using an OpenAI-compatible API endpoint for response generation.
+
+**Configured Model:** Qwen3 1.7B (GGUF, Q4_K_M)
+
+**Local Model Server:**
+
+<img width="1917" height="1017" alt="Screenshot 2026-12-16 093717" src="https://github.com/user-attachments/assets/17540024-c180-4685-8c5e-ed5354e4c9fb" />
+
+
+The local inference server provides the LLM backend for document-grounded response generation during local development.
+
 
 ---
 
@@ -578,6 +597,59 @@ This script compares retrieval results across different Top-K configurations.
 | Citation validation | Successfully verified |
 
 *These are recorded development-test results, not a guarantee of production accuracy or performance across arbitrary documents.*
+
+---
+
+### Automated Test Results
+
+NEXORA includes automated unit, integration, and RAG evaluation tests to validate its core functionality and document-grounded response behavior.
+
+#### 1. Unit & Integration Testing
+
+**Result: 35/35 tests passed**
+
+The automated test suite validates the following components:
+
+| Component | Test Cases |
+|---|---:|
+| Prompt Builder | 6 |
+| Answer Generator | 6 |
+| Citation Manager | 8 |
+| Fallback Handler | 8 |
+| RAG Pipeline | 7 |
+| **Total** | **35** |
+
+
+**Test Execution Evidence:**
+
+<img width="1467" height="783" alt="Screenshot 2026-12-16 104202" src="https://github.com/user-attachments/assets/19b2440a-08bf-4110-83fd-89dbd3de8654" />
+
+
+#### 2. RAG Evaluation
+
+**Result: 5/5 evaluation cases passed (100%)**
+
+The RAG evaluation validates both document-grounded answering and fallback behavior.
+
+| Evaluation Scenario | Expected Behavior |
+|---|---|
+| Annual Leave Policy | Document-grounded Answer |
+| Sick Leave Policy | Document-grounded Answer |
+| Stock Ticker Query | Fallback Response |
+| CEO Date of Birth Query | Fallback Response |
+| Glucose Information Query | Fallback Response |
+
+
+**Evaluation Evidence:**
+
+<img width="1567" height="782" alt="Screenshot 2026-12-16 104937" src="https://github.com/user-attachments/assets/2729bf55-e837-4d84-8388-ba251d4d84fa" />
+
+<img width="1562" height="738" alt="Screenshot 2026-12-16 104959" src="https://github.com/user-attachments/assets/e7c7e2f0-1de7-41f6-9230-9ed5578dec33" />
+
+<img width="1560" height="206" alt="Screenshot 2026-12-16 105159" src="https://github.com/user-attachments/assets/adc90dd0-5358-46ac-8c7c-73f94c63dfa4" />
+
+
+These results demonstrate successful execution of the recorded development test suite and RAG evaluation scenarios.
 
 ---
 
